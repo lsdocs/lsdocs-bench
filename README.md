@@ -1,7 +1,8 @@
 # lsdocs-bench
 
-Part of [lsdocs](https://github.com/lsdocs), a static-site generator whose
-parsers, transformers and renderers are plugins.
+Part of [lsdocs](https://github.com/lsdocs), a documentation processor
+built on an LSP-style protocol, whose parsers, transformers and renderers
+are plugins.
 
 Build benchmarks: `nur bench [--pages N] [--runs N]` generates a
 synthetic site and times `lsdocs build` (release) on it with the
