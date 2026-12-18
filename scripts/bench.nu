@@ -42,7 +42,7 @@ export def generate [dir: path, pages: int, sections: int] {
 }
 
 # A `lsdocs.toml` running the first-party plugins in-process (`transport`
-# "builtin") or out-of-process through `lsdocs plugin` over "stdio" or
+# "builtin") or out-of-process through `lsdocs plugin-test` over "stdio" or
 # "pipe".
 export def config [lsdocs: path, transport: string]: nothing -> string {
     let plugins = $PLUGINS | each {|p|
@@ -50,7 +50,7 @@ export def config [lsdocs: path, transport: string]: nothing -> string {
             $"builtin = \"($p.builtin)\""
         } else {
             # Literal (single-quoted) TOML strings keep Windows paths intact.
-            $"command = ['($lsdocs)', 'plugin', '($p.builtin)']\ntransport = \"($transport)\""
+            $"command = ['($lsdocs)', 'plugin-test', '($p.builtin)']\ntransport = \"($transport)\""
         }
         $"[[plugins]]\nname = \"($p.name)\"\n($launch)\n"
     }
